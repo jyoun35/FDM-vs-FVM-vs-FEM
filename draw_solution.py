@@ -35,9 +35,8 @@ def draw_solution(X_DOMAIN, Y_DOMAIN, X_EVAL):
     # ------------------------------------------------ #
 
     # initialize the figure
-    fig, ax = plt.subplots(figsize=(12, 8), dpi=100)
-    manager = plt.get_current_fig_manager()
-    manager.window.geometry("+300+50")
+    fig, ax = plt.subplots(figsize=(14.4, 8.1), dpi=100)
+    plt.get_current_fig_manager().window.geometry("+100+30")
     
     ax.set_xlim(X_DOMAIN[0], X_DOMAIN[1])
     ax.set_ylim(Y_DOMAIN[0], Y_DOMAIN[1])

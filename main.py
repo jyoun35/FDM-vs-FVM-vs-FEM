@@ -1,12 +1,19 @@
 '''
-
-
+Code prompts the user to draw a solution, then shows how that solution would be 
+represented using FDM, FVM, and FEM.
 
 Warnings:
-- code is just a representation, not actually solving a PDE
-- draw the solution slowly bc sampling rate is slow
-- drawn function must be continuous and an actual function i.e. for each x only one y
-
+- This code is only a visualization of how each method represents a solution; it
+  does not actually solve a PDE.
+- The drawn function must be continuous and must be a valid function, i.e., each
+  x-value can have only one y-value.
+- The FEM implementation uses a 2-point Gauss-Legendre quadrature to compute the
+  integrals for the mass matrix and load vector. Therefore, the load vector is
+  only strictly exact if the drawn curve behaves as a polynomial of degree 2 or
+  less within each FEM element
+  
+TLDR; the code is not bulletproof, but it is intended as a useful reference for 
+learning!
 
 '''
 
@@ -22,7 +29,7 @@ import matplotlib.pyplot as plt
 # ---------- INPUTS ---------- #
 X_DOMAIN = [0, 1]
 Y_DOMAIN = [-1, 1]
-DISCRETIZATION = 8 # number of discrete points to split the domain
+DISCRETIZATION = 6 # number of discrete points to split the domain
 X_EVAL = np.linspace(X_DOMAIN[0], X_DOMAIN[1], DISCRETIZATION)
 
 
@@ -33,9 +40,8 @@ def main():
     points = draw_solution(X_DOMAIN, Y_DOMAIN, X_EVAL)
 
     # initialize plot for solution representations
-    fig = plt.figure(figsize=(12, 8), dpi=100)
-    manager = plt.get_current_fig_manager()
-    manager.window.geometry("+300+50")
+    fig = plt.figure(figsize=(14.4, 8.1), dpi=100)
+    plt.get_current_fig_manager().window.geometry("+100+30")
 
     ax_fdm = fig.add_axes([0.06, 0.52, 0.38, 0.40])
     ax_fvm = fig.add_axes([0.56, 0.52, 0.38, 0.40])

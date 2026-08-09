@@ -8,6 +8,7 @@ def fem_representation(X_DOMAIN, Y_DOMAIN, X_EVAL, points, ax):
     the space of continuous piecewise-linear functions defined on x_eval.
     """
 
+    # ---------- PREPROCESS ---------- #
     # collect and sort points from drawing
     pts = np.array(points)
     pts = pts[pts[:, 0].argsort()] # sort by x
@@ -44,11 +45,11 @@ def fem_representation(X_DOMAIN, Y_DOMAIN, X_EVAL, points, ax):
         
         # evaluate basis function at gauss points
         for gp, w in zip(x_gauss, gauss_weights):
-            # shape functions
+            # shape functions evaluated at Gauss point (values between 0 and 1)
             phi_i = (x_right - gp) / h
             phi_j = (gp - x_left) / h
             
-            # u value at gp
+            # u value at Gauss point
             u_val = u_exact(gp)
             
             # mass matrix contributions (symmetric)
@@ -104,5 +105,4 @@ def fem_representation(X_DOMAIN, Y_DOMAIN, X_EVAL, points, ax):
     ax.legend()
 
     plt.show()
-    plt.get_current_fig_manager().window.state('zoomed')
 
