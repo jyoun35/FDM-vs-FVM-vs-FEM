@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.integrate import quad  # fallback, but we'll use Gauss quadrature
 
-def fem_representation(X_DOMAIN, Y_DOMAIN, X_EVAL, points):
+def fem_representation(X_DOMAIN, Y_DOMAIN, X_EVAL, points, ax):
     """
     Compute and plot the L2 projection of the user-drawn function onto 
     the space of continuous piecewise-linear functions defined on x_eval.
@@ -67,7 +67,6 @@ def fem_representation(X_DOMAIN, Y_DOMAIN, X_EVAL, points):
     
     # ---------- PLOT THE FEM REPRESENTATION ---------- #
     # initialize the plot
-    fig, ax = plt.subplots()
     ax.set_xlim(X_DOMAIN[0], X_DOMAIN[1])
     ax.set_ylim(Y_DOMAIN[0], Y_DOMAIN[1])
 
@@ -94,7 +93,7 @@ def fem_representation(X_DOMAIN, Y_DOMAIN, X_EVAL, points):
     ax.plot(
         nodes, 
         u_h, 
-        'ro-', 
+        'r-', 
         linewidth=2, 
         markersize=6, 
         label='FEM Representation')
@@ -103,4 +102,7 @@ def fem_representation(X_DOMAIN, Y_DOMAIN, X_EVAL, points):
     ax.set_ylabel('u')
     ax.set_title('Finite Element Method Representation')
     ax.legend()
+
     plt.show()
+    plt.get_current_fig_manager().window.state('zoomed')
+

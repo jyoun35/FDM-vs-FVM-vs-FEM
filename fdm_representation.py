@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 
-def fdm_representation(X_DOMAIN, Y_DOMAIN, X_EVAL, points):
+def fdm_representation(X_DOMAIN, Y_DOMAIN, X_EVAL, points, ax):
 
     # ---------- COLLECT FDM VALUES ---------- #
     # initialize variable to store FDM values
@@ -16,7 +16,6 @@ def fdm_representation(X_DOMAIN, Y_DOMAIN, X_EVAL, points):
 
     # ---------- PLOT THE FDM REPRESENTATION ---------- #
     # initialize the plot
-    fig, ax = plt.subplots()
     ax.set_xlim(X_DOMAIN[0], X_DOMAIN[1])
     ax.set_ylim(Y_DOMAIN[0], Y_DOMAIN[1])
 

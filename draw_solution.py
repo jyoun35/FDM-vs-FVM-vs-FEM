@@ -13,10 +13,12 @@ def draw_solution(X_DOMAIN, Y_DOMAIN, X_EVAL):
         if event.inaxes == ax and event.button == 1:
             drawing = True
 
-    # on_release: stop drawing when left mouse button is not pressed
+    # on_release: stop drawing and close plot when left mouse button is released
     def on_release(event):
         nonlocal drawing
-        drawing = False
+        if event.button == 1:
+            drawing = False
+            plt.close(fig)
 
     # on_move: draw when mouse is moving and left mouse button is pressed
     def on_move(event):
@@ -33,7 +35,10 @@ def draw_solution(X_DOMAIN, Y_DOMAIN, X_EVAL):
     # ------------------------------------------------ #
 
     # initialize the figure
-    fig, ax = plt.subplots()
+    fig, ax = plt.subplots(figsize=(12, 8), dpi=100)
+    manager = plt.get_current_fig_manager()
+    manager.window.geometry("+300+50")
+    
     ax.set_xlim(X_DOMAIN[0], X_DOMAIN[1])
     ax.set_ylim(Y_DOMAIN[0], Y_DOMAIN[1])
 
@@ -54,7 +59,7 @@ def draw_solution(X_DOMAIN, Y_DOMAIN, X_EVAL):
     fig.canvas.mpl_connect('button_release_event', on_release)
     fig.canvas.mpl_connect('motion_notify_event', on_move)
 
-    # 
+    # show plot
     plt.show()
 
     # return points drawn by the user

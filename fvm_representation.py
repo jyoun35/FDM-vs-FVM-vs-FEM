@@ -1,7 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-def fvm_representation(X_DOMAIN, Y_DOMAIN, X_EVAL, points):
+def fvm_representation(X_DOMAIN, Y_DOMAIN, X_EVAL, points, ax):
 
     # ---------- COLLECT FVM VALUES ---------- #
     # initialize variable to store FVM values
@@ -23,7 +23,6 @@ def fvm_representation(X_DOMAIN, Y_DOMAIN, X_EVAL, points):
 
     # ---------- PLOT THE FVM REPRESENTATION ---------- #
     # initialize the plot
-    fig, ax = plt.subplots()
     ax.set_xlim(X_DOMAIN[0], X_DOMAIN[1])
     ax.set_ylim(Y_DOMAIN[0], Y_DOMAIN[1])
 
@@ -63,5 +62,5 @@ def fvm_representation(X_DOMAIN, Y_DOMAIN, X_EVAL, points):
 
     ax.set_xlabel('X')
     ax.set_ylabel('u')
-    ax.set_title('Finite Difference Method Representation')
+    ax.set_title('Finite Volume Method Representation')
     ax.legend()
